@@ -19,3 +19,16 @@ by VK in Russia (maps.mail.ru), which gets the course's map area only.
 aerial imagery (c) Esri, Maxar, Earthstar Geographics. These are free shared
 services for light personal use; check their terms before sharing widely.
 3D drawing uses three.js r128 from cdnjs.
+
+
+MODES
+Casual: phone swing, swipe (golf cap button) or power slider, any hole.
+Pro Mode: phone swing only, all holes in one go, same swing settings for everyone. Only Pro Mode counts on the leaderboard.
+
+SHARED LEADERBOARD (Google Sheet)
+1. Make a blank Google Sheet, open Extensions > Apps Script.
+2. Replace the code there with leaderboard-script.gs and save.
+3. Deploy > New deployment > type "Web app". Execute as: Me. Who has access: Anyone. Approve the permission prompt.
+4. Copy the web app address (ends in /exec) into BOARD_URL near the top of the leaderboard section in index.html.
+Delete a row in the Scores tab to remove an entry. Until BOARD_URL is set, scores stay on each phone.
+It does not work in the Claude artifact copy, only the self-hosted one.

@@ -460,7 +460,7 @@ function loadHole(h){
 }
 const toCup=()=>S.cup?dist(S.ball,S.cup):0;
 function ready(){
- stopSwing();S.state='ready';const h=S.hole,d=toCup(),lie=lieAt(S.ball);
+ stopSwing();S.state='ready';S.drag=!!cfg.golferOn;const h=S.hole,d=toCup(),lie=lieAt(S.ball);
  // aim at the next landmark along the hole
  let tgt=S.cup||h.line[h.line.length-1];
  if(S.cup&&d>210){for(const p of h.line.slice(1,-1))if(dist(p,S.cup)<d-30&&dist(p,S.ball)>60){tgt=p;break}}
@@ -627,8 +627,8 @@ async function startSwing(putt,done){
  $('bSwing').textContent='Cancel swing';
  setTimeout(()=>{if(Sw.on&&!Sw.got)noMotion('No motion sensor data arrived.')},1800)
 }
-function stopSwing(){hideGolfer();Sw.on=false;Sw.phase='';removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientation',onOri);wake&&wake.release().catch(()=>{});wake=null;$('meter').firstChild.style.width='0';$('bSwing').textContent='Set up swing'}
-function noMotion(why){stopSwing();if(S.mode){S.state='ready';S.drag=true}if(S.mode)swipeHint();msg('No phone swing here',why+` Swing with your finger instead: drag ${cfg.hand==='R'?'left to take it back, then swipe right':'right to take it back, then swipe left'}.`)}
+function stopSwing(){hideGolfer();Sw.on=false;Sw.phase='';removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientation',onOri);wake&&wake.release().catch(()=>{});wake=null;$('meter').firstChild.style.width='0';$('bSwing').textContent='Set up swing';S.drag=!!cfg.golferOn}
+function noMotion(why){stopSwing();if(S.mode){S.state='ready';cfg.golferOn=1;golferButton();S.drag=true}if(S.mode)swipeHint();msg('No phone swing here',why+` Swing with your finger instead: drag ${cfg.hand==='R'?'left to take it back, then swipe right':'right to take it back, then swipe left'}.`)}
 
 /* ---------- input ---------- */
 $('bSwing').onclick=()=>{
@@ -641,7 +641,12 @@ $('bClub').onclick=()=>{if(S.state!=='ready'||Sw.on)return;const s=sheet('<h1>Cl
  CLUBS.forEach((c,i)=>{if(S.mode==='putt'&&i!==PUTTER||S.mode==='range'&&i===PUTTER)return;addRow(box,c.name,c.yd?c.yd+' yd carry':'On the green',()=>{S.club=i;s.hidden=true;place();hud()})})};
 for(const[id,d]of[['bL',-1],['bR',1]]){let t,n;const stop=()=>clearInterval(t);$(id).onpointerdown=()=>{n=0;aim(d);stop();t=setInterval(()=>{if(++n>3)aim(d)},90)};$(id).onpointerup=$(id).onpointercancel=$(id).onpointerleave=stop}
 function golferButton(){const b=$('bGolfer');b.classList.toggle('on',!!cfg.golferOn);b.setAttribute('aria-pressed',!!cfg.golferOn)}
-$('bGolfer').onclick=()=>{cfg.golferOn=cfg.golferOn?0:1;save();golferButton();if(!cfg.golferOn)hideGolfer();else if(S.state==='ready')golfer(0,S.drag?(cfg.hand==='R'?'Drag ← then swipe →':'Drag → then swipe ←'):'')};
+$('bGolfer').onclick=()=>{
+ cfg.golferOn=cfg.golferOn?0:1;save();golferButton();S.drag=!!cfg.golferOn;
+ if(!cfg.golferOn)hideGolfer();
+ if(S.state!=='ready'||Sw.on)return;
+ if(S.drag){swipeHint();msg('Swipe to swing',`Drag ${cfg.hand==='R'?'left, then swipe right':'right, then swipe left'}.`)}
+ else msg('Ready','Aim, then tap Set up swing.')};
 golferButton();
 // Power slider: when on, it sets the distance. The swing still sets direction and starts the shot.
 const puttMetres=pct=>18*(pct/100)**2;
@@ -688,7 +693,7 @@ $('sHelp').onclick=()=>{cfg.help=(cfg.help+1)%3;save();refreshHome()};
 $('sImg').onclick=()=>{cfg.sat=cfg.sat?0:1;save();refreshHome()};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startPractice(b.dataset.mode));
 $('bFind').onclick=findByName;$('q').onkeydown=e=>{if(e.key==='Enter')findByName()};$('bNear').onclick=findNear;
-$('bHow').onclick=()=>{const s=sheet('<h1>How to swing</h1><p><b>1. Make room.</b> Check all around and above you. Grip the phone tightly; a wrist strap or a case with a loop is a good idea.</p><p><b>2. Address.</b> Grip it like a club with the <b>top of the phone pointing at the ground</b>. Stay still until the beep.</p><p><b>3. Swing sideways, like a real shot.</b> Right-handers take it back to the right and swing through to the left. Left-handers do the opposite. The twist of your wrists sets the face.</p><p><b>Putting</b> is the same with a small, smooth stroke.</p><p><b>Lightning button:</b> set the power with a slider instead of swing speed. You still swing to hit, and your swing still sets direction.</p><p><b>No motion sensor?</b> Drag your finger sideways: right-handers drag left, then swipe right. A longer, faster swipe hits farther.</p><p class="muted">For the steadiest screen, turn on Portrait Orientation Lock in Control Center. Sound on helps: you will not be looking at the screen.</p><div class="list"></div>');addRow(s.querySelector('.list'),'Got it','',()=>s.hidden=true,'go')};
+$('bHow').onclick=()=>{const s=sheet('<h1>How to swing</h1><p><b>1. Make room.</b> Check all around and above you. Grip the phone tightly; a wrist strap or a case with a loop is a good idea.</p><p><b>2. Address.</b> Grip it like a club with the <b>top of the phone pointing at the ground</b>. Stay still until the beep.</p><p><b>3. Swing sideways, like a real shot.</b> Right-handers take it back to the right and swing through to the left. Left-handers do the opposite. The twist of your wrists sets the face.</p><p><b>Putting</b> is the same with a small, smooth stroke.</p><p><b>Lightning button:</b> set the power with a slider instead of swing speed. You still swing to hit, and your swing still sets direction.</p><p><b>Swipe to swing:</b> tap the golf cap button, then drag your finger sideways: right-handers drag left, then swipe right. A longer, faster swipe hits farther.</p><p class="muted">For the steadiest screen, turn on Portrait Orientation Lock in Control Center. Sound on helps: you will not be looking at the screen.</p><div class="list"></div>');addRow(s.querySelector('.list'),'Got it','',()=>s.hidden=true,'go')};
 $('bCal').onclick=()=>{const got=[],s=sheet('<h1>Calibrate</h1><p>Take three of your normal full swings. Set up each one the same way you would in a game.</p><h2 id="calMsg"></h2><p id="calSub"></p><div class="list"></div>');
  const box=s.querySelector('.list'),say=()=>{$('calMsg').textContent=`Swing ${got.length+1} of 3`};
  const go=async()=>{say();const orig=$('msg');await startSwing(false,sw=>{got.push(sw.speed);if(got.length<3){go()}else{cfg.ref=clamp(got.sort((a,b)=>a-b)[1],400,2200);save();refreshHome();stopSwing();$('calMsg').textContent='Done';$('calSub').textContent=`Full swing set to ${Math.round(cfg.ref)}°/s.`}});orig.hidden=false};

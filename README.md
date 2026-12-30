@@ -23,7 +23,8 @@ services for light personal use; check their terms before sharing widely.
 
 MODES
 Casual: phone swing, swipe (golf cap button) or power slider, any hole.
-Pro Mode: phone swing only, all holes in one go, same swing settings for everyone. Only Pro Mode counts on the leaderboard.
+Pro Mode: phone swing only, all holes in one go, same swing settings for everyone. Pro Mode rounds count on the course leaderboard.
+Practice modes have their own boards, split into motion swings and swipe/slider shots, with a choice of theme.
 
 SHARED LEADERBOARD (Google Sheet)
 1. Make a blank Google Sheet, open Extensions > Apps Script.

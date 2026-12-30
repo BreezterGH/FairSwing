@@ -29,7 +29,8 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 #msg{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);bottom:calc(env(safe-area-inset-bottom) + 134px);text-align:center;font-size:12.5px;line-height:1.25;padding:5px 12px;border-radius:12px}
 #msg b{display:block;font-size:16px}
 #bar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:2;display:grid;gap:8px}
-#golfer{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 270px);width:122px;height:122px;border-radius:14px;background:#0b1f16b8;z-index:2;pointer-events:none}
+#golfer{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 300px);width:122px;height:122px;border-radius:14px;background:#0b1f16b8;z-index:2;pointer-events:none}
+#golfer.swipe{width:170px;height:170px;pointer-events:auto;touch-action:none}
 .tool{position:fixed;left:calc(50% + 31px);transform:translateX(-50%);width:52px;height:48px;padding:0;display:grid;place-items:center;background:#0b1f16cc;color:#fff;z-index:2}
 .tool.on{background:#ff5a36}.tool svg{width:30px;height:30px;fill:currentColor}
 #bGolfer{top:calc(env(safe-area-inset-top) + 8px)}#bPower{top:calc(env(safe-area-inset-top) + 62px)}
@@ -58,7 +59,6 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 </div>
 <div id="home" class="screen">
   <h1>Fairswing ⛳</h1>
-  <p>Your iPhone is the club. Everything is unlocked: no account, no subscription.</p>
   <h2>Play</h2><div class="list" id="courses"></div>
   <p class="row"><button id="bBoard" class="alt">Leaderboard</button></p>
   <h2>Practice</h2><div class="list">
@@ -116,7 +116,38 @@ const COURSES=[
  {id:'gull',name:'Gull Point Links',seed:29,wind:8,trees:.08,holes:[
   [4,[[0,0],[30,205],[20,335]],[[.55,-20,7],[.62,22,7],[.95,16,6]],[[.45,-62,28,120]]],
   [3,[[0,0],[0,128]],[[.9,-15,6]],[[.52,0,70,38]]],
-  [5,[[0,0],[-45,250],[-30,470]],[[.35,18,7],[.55,-19,7],[.72,17,8],[.97,-15,6]],[[.6,-75,32,190]]]]}];
+  [5,[[0,0],[-45,250],[-30,470]],[[.35,18,7],[.55,-19,7],[.72,17,8],[.97,-15,6]],[[.6,-75,32,190]]]]},
+ {id:'cedar',name:'Cedar Ridge',seed:43,wind:4,trees:1,holes:[
+  [4,[[0,0],[-8,215],[38,355]],[[.62,-23,9],[.97,16,7]],[]],
+  [4,[[0,0],[-28,200],[-92,305]],[[.6,23,10],[.96,-17,8]],[]],
+  [3,[[0,0],[-6,155]],[[.9,15,8],[1,-18,7]],[]],
+  [5,[[0,0],[22,235],[5,400],[-40,468]],[[.48,26,10],[.83,-22,9],[.98,16,7]],[[.66,-44,24,32]]],
+  [4,[[0,0],[2,362]],[[.6,23,9],[.64,-24,8],[.96,-18,8]],[]],
+  [3,[[0,0],[12,182]],[[.93,-17,9]],[[.5,-4,28,22]]],
+  [4,[[0,0],[35,210],[105,285]],[[.63,-24,10],[.97,16,7]],[]],
+  [5,[[0,0],[-35,245],[15,405],[10,478]],[[.46,-26,10],[.55,25,9],[.97,17,8]],[]],
+  [4,[[0,0],[-6,225],[18,378]],[[.62,24,9],[.95,-18,9]],[[.86,38,19,28]]]]},
+ {id:'maple',name:'Maple Run',seed:57,wind:2,trees:.85,holes:[
+  [5,[[0,0],[10,240],[55,390],[60,462]],[[.5,-24,10],[.8,23,9],[.98,-16,7]],[]],
+  [3,[[0,0],[-10,135]],[[.92,16,7],[.95,-17,7]],[]],
+  [4,[[0,0],[5,210],[-45,340]],[[.6,25,10]],[[.8,44,24,30]]],
+  [4,[[0,0],[0,315]],[[.68,-22,8],[.72,23,8],[.96,17,7]],[]],
+  [4,[[0,0],[-38,220],[-30,385]],[[.57,22,9],[.97,-17,8]],[[.77,-46,22,40]]],
+  [3,[[0,0],[5,165]],[[1,19,8]],[[.55,0,36,18]]],
+  [5,[[0,0],[-15,250],[-75,400],[-80,490]],[[.47,26,10],[.82,-23,9],[.97,16,7]],[]],
+  [4,[[0,0],[40,200],[30,352]],[[.6,-24,9],[.95,17,9]],[]],
+  [4,[[0,0],[-12,230],[0,398]],[[.61,23,10],[.63,-26,9],[.97,-18,8]],[]]]},
+ {id:'heron',name:'Heron Dunes',seed:71,wind:7,trees:.06,holes:[
+  [4,[[0,0],[-25,210],[-15,340]],[[.56,22,7],[.63,-21,7],[.95,-16,6]],[[.55,65,30,130]]],
+  [3,[[0,0],[10,150]],[[.9,16,7],[.97,-17,6]],[[.5,-48,26,55]]],
+  [5,[[0,0],[35,240],[10,400],[-5,465]],[[.4,-22,8],[.58,20,7],[.78,-21,8],[.97,15,6]],[[.62,72,30,120]]]]},
+ {id:'saltmarsh',name:'Saltmarsh Cove',seed:83,wind:9,trees:.04,holes:[
+  [3,[[0,0],[-5,140]],[[.93,15,6],[1,-17,6]],[[.52,0,55,30]]],
+  [4,[[0,0],[20,215],[-35,348]],[[.58,-21,7],[.96,17,7]],[[.5,66,34,120]]],
+  [4,[[0,0],[0,372]],[[.56,19,7],[.66,-20,7],[.73,21,6],[.96,-17,7]],[[.5,-70,30,150]]]]}];
+
+// longest courses first; courses of the same length keep the order above
+COURSES.sort((a,b)=>b.holes.length-a.holes.length);
 
 function buildHole(ci,i){
  const c=COURSES[ci],[par,line,bk,wt]=c.holes[i],r=rng(c.seed*101+i*977+1),green=line[line.length-1],polys=[];
@@ -336,17 +367,20 @@ function growGrass(ball,aim){
 /* ---------- side-view golfer: mirrors your swing ---------- */
 let gShow=0;
 function golfer(deg,label){
- const c=$('golfer'),g=c.getContext('2d');if(!cfg.golferOn){c.hidden=true;return}c.hidden=false;g.clearRect(0,0,340,340);
+ const c=$('golfer'),g=c.getContext('2d');if(!cfg.golferOn){c.hidden=true;return}c.hidden=false;c.classList.toggle('swipe',!!S.drag);g.clearRect(0,0,340,340);
  g.save();if(cfg.hand==='L'){g.translate(340,0);g.scale(-1,1)}
  const a=clamp(deg,-190,190)*D2R,sh=[170,125],line=(p,q,w,col)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke()};
  const at=(o,l,t)=>[o[0]+Math.sin(t)*l,o[1]+Math.cos(t)*l];
- g.strokeStyle='#ffffff40';g.lineWidth=4;g.setLineDash([8,12]);g.beginPath();g.arc(...sh,155,-.15,Math.PI+.15);g.stroke();g.setLineDash([]);
+ g.strokeStyle=S.drag?'#ffd23f':'#ffffff40';g.lineWidth=S.drag?10:4;g.setLineDash([8,12]);g.beginPath();g.arc(...sh,155,-.15,Math.PI+.15);g.stroke();g.setLineDash([]);
  line([20,292],[320,292],6,'#63a548');
  line([170,205],[138,288],18,'#dfe8e2');line([170,205],[204,288],18,'#dfe8e2');line([170,205],sh,30,'#ff5a36');
  g.fillStyle='#f2c9a0';g.beginPath();g.arc(170,88,24,0,7);g.fill();
  const hands=at(sh,78,a*.85),head=at(hands,88,a*1.12);
  line(sh,hands,13,'#f2c9a0');line(hands,head,6,'#e9eef2');line(head,at(head,18,a+1.57),13,'#c3ccd4');
- g.fillStyle='#fff';g.beginPath();g.arc(178,284,9,0,7);g.fill();g.restore();
+ g.fillStyle='#fff';g.beginPath();g.arc(178,284,9,0,7);g.fill();
+ // while swiping, a ring shows where on the line the swing is
+ if(S.drag){g.strokeStyle='#fff';g.lineWidth=6;g.beginPath();g.arc(...at(sh,155,clamp(deg/175,-1,1)*95*D2R),15,0,7);g.stroke()}
+ g.restore();
  g.fillStyle='#fff';g.font='700 30px -apple-system,system-ui,sans-serif';g.textAlign='center';g.fillText(label||'',170,326)
 }
 // Pro Mode is phone swing only, with the same swing settings for everyone, so scores compare fairly.
@@ -368,6 +402,33 @@ const TIMES=[
  {name:'Sunset',top:'#3b3f86',low:'#ff9a62',sun:'#ff7a33',sunAt:[-6,4],cloud:0xffa58c,light:0xff8a50,power:.7,hemi:.55,ground:0xe9ae8c}];
 function canvasTexture(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));return new THREE.CanvasTexture(c)}
 const sky=new THREE.Group();scene.add(sky);
+// Skyline: a ring around the horizon that is sometimes empty, sometimes mountains, sometimes a city.
+const horizon=new THREE.Mesh(new THREE.CylinderGeometry(1800,1800,320,64,1,true),new THREE.MeshBasicMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,fog:false}));
+horizon.position.y=150;horizon.renderOrder=3;horizon.visible=false;sky.add(horizon);
+function setSkyline(t,kind){
+ horizon.visible=kind!=='none';if(horizon.material.map){horizon.material.map.dispose();horizon.material.map=null}
+ if(!horizon.visible)return;
+ const tint=(base,haze)=>'#'+new THREE.Color(base).lerp(new THREE.Color(t.low),haze).getHexString();
+ const W=2048,H=256,R=Math.random,base=H-12; // the bottom rows sit just below the horizon
+ horizon.material.map=canvasTexture(W,H,g=>{
+  if(kind==='mountains'){
+   for(const[col,haze,h,snow]of[['#4d5f86',.5,200,true],['#35546a',.25,115,false]]){
+    // whole-number waves, so the ring joins up with itself
+    const waves=[3,7,13,29,61].map((f,i)=>[f,R()*6.283,[.5,.3,.2,.1,.05][i]]);
+    const top=x=>base-h*(.45+.5*waves.reduce((s,[f,p,a])=>s+a*(1-2*Math.abs(Math.sin(f*x/W*Math.PI+p))),0));
+    g.fillStyle=tint(col,haze);g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=4)g.lineTo(x,top(x));g.lineTo(W,H);g.fill();
+    if(snow){g.save();g.clip();g.fillStyle=tint('#ffffff',.3);g.beginPath();g.moveTo(0,0);for(let x=0;x<=W;x+=8)g.lineTo(x,base-h*.62+(x%16?14:-4));g.lineTo(W,0);g.fill();g.restore()}
+   }
+  }else{
+   const lit=t.name==='Evening'||t.name==='Sunset';
+   for(const[col,haze,tall]of[['#66788f',.55,120],['#34465e',.3,85]])for(let x=0;x<W-30;x+=14+R()*30){
+    const w=12+R()*24,h=18+R()*R()*tall,y=base-h;g.fillStyle=tint(col,haze);g.fillRect(x,y,w,H-y);
+    if(R()<.15)g.fillRect(x+w/2-1,y-14,2,14);
+    g.fillStyle=lit?'#ffd98a':tint('#e8f4ff',.35);for(let yy=y+6;yy<base-6;yy+=9)for(let xx=x+3;xx<x+w-4;xx+=6)if(R()<(lit?.35:.25))g.fillRect(xx,yy,2,4)}
+  }
+ });
+ horizon.material.needsUpdate=true
+}
 const skyUniforms={top:{value:new THREE.Color()},low:{value:new THREE.Color()}};
 sky.add(new THREE.Mesh(new THREE.SphereGeometry(2500,24,16),new THREE.ShaderMaterial({uniforms:skyUniforms,side:THREE.BackSide,depthWrite:false,fog:false,
  vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -387,6 +448,7 @@ function setSky(h){
  const at=(a,e,d)=>new THREE.Vector3(Math.sin(a)*Math.cos(e)*d,Math.sin(e)*d,-Math.cos(a)*Math.cos(e)*d);
  sunSprite.position.copy(at(az+t.sunAt[0]*D2R,t.sunAt[1]*D2R,2000));sunSprite.material.color.set(t.sun);
  sun.position.copy(at(az+t.sunAt[0]*D2R*4,Math.max(18,t.sunAt[1]*2.6)*D2R,100));sun.color.setHex(t.light);sun.intensity=t.power;hemi.intensity=t.hemi;
+ const pick=Math.random();setSkyline(t,pick<.3?'mountains':pick<.6?'city':'none');
  clouds.clear();cloudMats.forEach(m=>m.color.setHex(t.cloud));
  for(let i=0;i<34;i++){const c=new THREE.Sprite(cloudMats[i%3]),w=260+Math.random()*340;
   c.position.copy(at(i/34*6.283+Math.random()*.2,(5+Math.random()*19)*D2R,1900));c.scale.set(w,w*.45,1);c.renderOrder=2;clouds.add(c)}
@@ -403,7 +465,7 @@ function airStep(b,dt,w){
  for(let i=0;i<3;i++){b.v[i]+=dt*(-kd*s*[rx,ry,rz][i]+kl*s*s*(up[i]*c+side[i]*n)-(i===2?9.81:0));b.p[i]+=b.v[i]*dt}
  b.t+=dt
 }
-const CUP=.23;
+const CUP=.23,DUNK=.4;
 function carryOf(speed,loft){const b={p:[0,0,.01],v:[0,speed*Math.cos(loft*D2R),speed*Math.sin(loft*D2R)],t:0,tilt:0};for(let i=0;i<3000&&b.p[2]>0;i++)airStep(b,.01,[0,0]);return b.p[1]}
 for(const c of CLUBS)if(c.yd){let a=5,b=120;for(let i=0;i<30;i++){const m=(a+b)/2;carryOf(m,c.loft)<c.yd/YD?a=m:b=m}c.speed=a}
 function lieAt(p){const h=S.hole;for(let i=h.polys.length-1;i>=0;i--)if(inPoly(p,h.polys[i].pts))return h.polys[i].t;return'rough'}
@@ -425,6 +487,8 @@ function simulate(start,heading,shot){
    if(wall&&!inPoly(start,wall.pts)){hitWall=true;b.tilt=0;const was=[b.p[0]-b.v[0]*dt,b.p[1]-b.v[1]*dt];
     if(!inPoly(was,wall.pts)){b.p[0]=was[0];b.p[1]=was[1];b.v=[-b.v[0]*.25,-b.v[1]*.25,Math.min(b.v[2],0)]}
     else{const dx=b.p[0]-wall.at[0],dy=b.p[1]-wall.at[1],l=Math.hypot(dx,dy)||1;b.p[2]=wall.h;b.v=[dx/l*7,dy/l*7,3]}}   // came down on the roof: kick off it
+   // a chip or approach can drop straight in: landing on the hole, or catching the flagstick while low
+   if(cup&&b.v[2]<0&&b.p[2]<.6&&dist(b.p,cup)<(b.p[2]<=0?DUNK:CUP)){holed=true;if(carry===null)carry=dist(start,cup);b.p=[cup[0],cup[1],-.08];frames.push(b.p.slice());break}
    if(b.p[2]<=0){b.p[2]=0;const s=lieAt(b.p);if(carry===null)carry=dist(start,b.p);
     if(s==='water'){wet=true;break}
     const[e,f]=HOP[s],spin=hops===0?clamp(1-c.loft/75,.45,1):1;b.v=[b.v[0]*f*spin,b.v[1]*f*spin,-b.v[2]*e];hops++;
@@ -432,7 +496,8 @@ function simulate(start,heading,shot){
   else{const s=lieAt(b.p);if(s==='water'){wet=true;break}
    const sp=Math.hypot(b.v[0],b.v[1]),ns=Math.max(0,sp-ROLL[s]*dt),k=sp?ns/sp:0;b.v[0]*=k;b.v[1]*=k;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;
    // the nearer the middle of the cup, the faster a ball it will take
-   const off=cup?dist(b.p,cup):9;if(off<CUP&&ns<2.8-.8*off/CUP){holed=true;b.p=[cup[0],cup[1],-.08];frames.push(b.p.slice());break}
+   // full shots and chips get the flagstick's help, so their target is wider and takes a faster ball than a putt
+   const off=cup?dist(b.p,cup):9,putt=shot.club===PUTTER,size=putt?CUP:.3;if(off<size&&ns<(putt?2.8:3.6)-(putt?.8:1.4)*off/size){holed=true;b.p=[cup[0],cup[1],-.08];frames.push(b.p.slice());break}
    if(ns<.04)break}
   if(i%2===0)frames.push(b.p.slice())
  }
@@ -480,7 +545,7 @@ function ready(){
  if(S.mode==='putt'||(S.cup&&lie==='green'))S.club=PUTTER;
  else if(S.mode==='range'){if(S.club===PUTTER)S.club=0}
  else{let k=0;for(let i=0;i<PUTTER;i++)if(CLUBS[i].yd>=d*YD-4)k=i;S.club=d*YD>CLUBS[0].yd?(lie==='tee'?0:1):k}
- place();hud();if(S.drag)swipeHint();else if(cfg.golferOn)golfer(0,'');msg(S.club===PUTTER?'Putting':'Ready',S.mode==='range'?'Pick a club, aim, then set up your swing.':S.drag?'Aim, then drag back and swipe through.':'Aim, then tap Set up swing.')
+ place();hud();if(S.drag)swipeHint();else if(cfg.golferOn)golfer(0,'');msg(S.club===PUTTER?'Putting':'Ready',S.mode==='range'?'Pick a club, aim, then set up your swing.':S.drag?'Aim, then swing along the golfer’s line.':'Aim, then tap Set up swing.')
 }
 const swipeHint=()=>golfer(0,cfg.hand==='R'?'Drag ← then swipe →':'Drag → then swipe ←');
 function hud(){
@@ -691,7 +756,7 @@ async function startSwing(putt,done){
  setTimeout(()=>{if(Sw.on&&!Sw.got)noMotion('No motion sensor data arrived.')},1800)
 }
 function stopSwing(){hideGolfer();Sw.on=false;Sw.phase='';removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientation',onOri);wake&&wake.release().catch(()=>{});wake=null;$('meter').firstChild.style.width='0';$('bSwing').textContent='Set up swing';S.drag=canSwipe()}
-function noMotion(why){stopSwing();if(isPro()){S.state='ready';if(cfg.golferOn)golfer(0,'');return msg('Pro Mode needs motion',why+' Allow motion and tap Set up swing again, or play this course in Casual.')}if(S.mode){S.state='ready';cfg.golferOn=1;golferButton();S.drag=true}if(S.mode)swipeHint();msg('No phone swing here',why+` Swing with your finger instead: drag ${cfg.hand==='R'?'left to take it back, then swipe right':'right to take it back, then swipe left'}.`)}
+function noMotion(why){stopSwing();if(isPro()){S.state='ready';if(cfg.golferOn)golfer(0,'');return msg('Pro Mode needs motion',why+' Allow motion and tap Set up swing again, or play this course in Casual.')}if(S.mode){S.state='ready';cfg.golferOn=1;golferButton();S.drag=true}if(S.mode)swipeHint();msg('No phone swing here',why+` Swing with your finger instead: on the golfer’s line, go ${cfg.hand==='R'?'left to take it back, then swipe right':'right to take it back, then swipe left'}.`)}
 
 /* ---------- input ---------- */
 $('bSwing').onclick=()=>{
@@ -708,7 +773,7 @@ $('bGolfer').onclick=()=>{
  cfg.golferOn=cfg.golferOn?0:1;save();golferButton();S.drag=canSwipe();
  if(!cfg.golferOn)hideGolfer();
  if(S.state!=='ready'||Sw.on)return;
- if(S.drag){swipeHint();msg('Swipe to swing',`Drag ${cfg.hand==='R'?'left, then swipe right':'right, then swipe left'}.`)}
+ if(S.drag){swipeHint();msg('Swipe to swing',`Start at the ball, follow the line ${cfg.hand==='R'?'left, then swipe right':'right, then swipe left'}.`)}
  else{if(cfg.golferOn)golfer(0,'');msg('Ready','Aim, then tap Set up swing.')}};
 golferButton();
 // Power slider: when on, it sets the distance. The swing still sets direction and starts the shot.
@@ -726,20 +791,31 @@ $('power').onpointerdown=e=>{$('power').setPointerCapture(e.pointerId);slide(e)}
 $('power').onpointermove=e=>{if($('power').hasPointerCapture(e.pointerId))slide(e)};
 $('power').onpointerup=save;
 $('bMenu').onclick=()=>{stopSwing();if(S.mode==='course'){scorecard(false)}else show(false)};
-// Finger swing: back to one side, then through past where you started. Right-handers swipe left to right.
+// Dragging the course aims.
 let drag=null;
-$('gl').onpointerdown=e=>{const[px,py]=local(e);drag={x:px,y:py,aim:S.aim,back:0,trail:[]};$('gl').setPointerCapture(e.pointerId)};
-$('gl').onpointermove=e=>{if(!drag||S.state!=='ready'||Sw.on)return;
- const[px,py]=local(e);
- if(!S.drag){S.aim=drag.aim-(px-drag.x)*.003*(S.club===PUTTER?.4:1);place();hud();return}
- const dir=cfg.hand==='R'?1:-1,x=(px-drag.x)*dir,now=performance.now(),putt=S.club===PUTTER;
- drag.trail.push({x,t:now});while(drag.trail.length>2&&now-drag.trail[0].t>90)drag.trail.shift();
- drag.back=Math.min(drag.back,x);const full=Math.min(170,view.w*.42),top=putt?45:170;
- golfer(clamp(x/full,-1,1)*top,x<0?`Power ${Math.round(clamp(-drag.back/full,0,1)*100)}%`:'');
- if(drag.back<-25&&x>=0){const a=drag.trail[0],v=(x-a.x)/Math.max(16,now-a.t),len=clamp(-drag.back/full,.1,1);
+$('gl').onpointerdown=e=>{drag={x:local(e)[0],aim:S.aim};$('gl').setPointerCapture(e.pointerId)};
+$('gl').onpointermove=e=>{if(!drag||S.state!=='ready'||Sw.on)return;S.aim=drag.aim-(local(e)[0]-drag.x)*.003*(S.club===PUTTER?.4:1);place();hud()};
+$('gl').onpointerup=$('gl').onpointercancel=()=>{drag=null};
+// Finger swing: follow the golfer's U-shaped line. Start at the ball, go back up one side, then through past the ball.
+let trace=null;
+// angle: 0 at the ball, negative on the backswing side; radius: 1 = on the line
+function onArc(e){const c=$('golfer'),[px,py]=local(e),k=340/c.offsetWidth,x=(px-c.offsetLeft)*k,y=(py-c.offsetTop)*k;
+ const dx=(cfg.hand==='R'?x:340-x)-170,dy=y-125;return{t:Math.atan2(dx,dy)/D2R,r:Math.hypot(dx,dy)/155}}
+$('golfer').onpointerdown=e=>{if(!S.drag||S.state!=='ready'||Sw.on)return;const q=onArc(e);
+ if(Math.abs(q.t)>45||q.r<.5||q.r>1.5)return msg('Start at the ball','Put your finger on the bottom of the line, then follow it back.');
+ trace={back:0,trail:[]};$('golfer').setPointerCapture(e.pointerId)};
+$('golfer').onpointermove=e=>{if(!trace||!S.drag||S.state!=='ready'||Sw.on)return;
+ const q=onArc(e),now=performance.now(),putt=S.club===PUTTER,top=putt?45:170;
+ if(q.r<.4||Math.abs(q.t)>150)return;   // too near the middle or over the top to read an angle
+ trace.trail.push({t:q.t,at:now});while(trace.trail.length>2&&now-trace.trail[0].at>90)trace.trail.shift();
+ trace.back=Math.min(trace.back,q.t);
+ golfer(clamp(q.t/95,-1,1)*top,q.t<0?`Power ${Math.round(clamp(-trace.back/95,0,1)*100)}%`:'');
+ if(trace.back<-15&&q.t>=0){const a=trace.trail[0],v=(q.t-a.t)/95*163/Math.max(16,now-a.at),len=clamp(-trace.back/95,.1,1);
   const speed=putt?180*clamp(len*(.6+v*.4),.08,1.2):cfg.ref*clamp(len*(.72+clamp(v,0,1.5)*.26),.08,1.1);
-  const sw={speed,face:clamp((py-drag.y)*.12,-20,20),path:0,tempo:0,from:-len*top};drag=null;hit(sw)}};
-$('gl').onpointerup=$('gl').onpointercancel=()=>{if(drag&&S.drag&&S.state==='ready')swipeHint();drag=null};
+  // hitting the ball off the line bends the shot
+  const off=q.r-1,face=clamp(Math.sign(off)*Math.max(0,Math.abs(off)-.12)*80,-20,20)*(cfg.hand==='R'?1:-1);
+  trace=null;hit({speed,face,path:0,tempo:0,from:-len*top})}};
+$('golfer').onpointerup=$('golfer').onpointercancel=()=>{if(trace&&S.drag&&S.state==='ready')swipeHint();trace=null};
 
 /* ---------- home ---------- */
 function refreshHome(){

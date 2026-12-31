@@ -34,3 +34,4 @@ SHARED LEADERBOARD (Google Sheet)
 Delete a row in the Scores tab to remove an entry. Until BOARD_URL is set, scores stay on each phone.
 It does not work in the Claude artifact copy, only the self-hosted one.
 Beating a course's longest Pro Mode drive or lowest stroke total shows a record pop-up.
+Putt Putt Courses: seven 3-hole mini golf courses, one per look, with Casual and Pro Mode and their own leaderboard.

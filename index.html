@@ -634,7 +634,7 @@ function setSky(h){
 }
 
 /* ---------- ball flight ---------- */
-const CLUBS=[['Driver',250,11],['3 wood',230,13],['5 wood',210,15],['5 iron',180,19],['6 iron',168,21],['7 iron',155,23],['8 iron',142,26],['9 iron',130,29],['P wedge',116,33],['S wedge',85,40],['Putter',0,0]].map(([name,yd,loft])=>({name,yd,loft}));
+const CLUBS=[['Driver',250,11],['3 wood',230,13],['5 wood',210,15],['3 iron',200,16],['4 iron',190,17],['5 iron',180,19],['6 iron',168,21],['7 iron',155,23],['8 iron',142,26],['9 iron',130,29],['P wedge',116,33],['S wedge',85,40],['Putter',0,0]].map(([name,yd,loft])=>({name,yd,loft}));
 const PUTTER=CLUBS.length-1;
 function airStep(b,dt,w){
  const rx=b.v[0]-w[0],ry=b.v[1]-w[1],rz=b.v[2],s=Math.hypot(rx,ry,rz)||1,kd=.0047,kl=.0028*Math.exp(-b.t/9);

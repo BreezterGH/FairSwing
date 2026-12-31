@@ -26,7 +26,7 @@ h1{font-size:40px;letter-spacing:-.04em;margin:0 0 4px;color:var(--turf)}h2{font
 #tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#fff;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -1px 0 var(--line)}
 #tabs button{background:transparent;font-size:12.5px;line-height:1.15;padding:6px 1px}#tabs button.on{background:var(--turf);color:#fff}
 .list{display:grid;gap:8px}.list button{text-align:left;box-shadow:0 1px 0 var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
-.list small{font-weight:500;opacity:.6;text-align:right}.row{display:flex;gap:8px}.row>*{flex:1}
+.list small{font-weight:500;opacity:.6;text-align:right}.list button.fit{justify-content:center;gap:0}.row{display:flex;gap:8px}.row>*{flex:1}
 p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 #view{position:fixed;inset:0}#gl{display:block;touch-action:none}
 .pill{position:fixed;background:#0b1f16cc;color:#fff;border-radius:14px;padding:8px 12px;font-size:14px;z-index:2}
@@ -1090,8 +1090,8 @@ function celebrate(title,line,hint){
 }
 async function leaderboard(back,only,mode){
  const putt=mode==='putt'||PUTT.some(c=>c.name===only),board=mode==='putt'?null:mode;
- const s=sheet(`<h1>${board?'Practice leaderboard':putt?'Putt Putt leaderboard':'Leaderboard'}</h1><p class="muted">Loading…</p><div></div><div class="list"></div>`),note=s.querySelector('p'),body=s.children[2];
- addRow(s.children[3],'Back','',()=>{if(back)back();else s.hidden=true},'alt');
+ const s=sheet(`<h1>${board?'Practice leaderboard':putt?'Putt Putt leaderboard':'Leaderboard'}</h1><p class="muted">Loading…</p><div class="list" style="margin:10px 0;justify-items:start"></div><div></div>`),note=s.querySelector('p'),body=s.children[3];
+ addRow(s.children[2],'Back','',()=>{if(back)back();else s.hidden=true},'alt fit');
  let data=null;
  if(BOARD_URL){await sendScores();try{const j=await(await fetch(BOARD_URL)).json();if(j.rounds)data=j}catch(e){}}
  if(!body.isConnected)return;

@@ -33,3 +33,4 @@ SHARED LEADERBOARD (Google Sheet)
 4. Copy the web app address (ends in /exec) into BOARD_URL near the top of the leaderboard section in index.html.
 Delete a row in the Scores tab to remove an entry. Until BOARD_URL is set, scores stay on each phone.
 It does not work in the Claude artifact copy, only the self-hosted one.
+Beating a course's longest Pro Mode drive or lowest stroke total shows a record pop-up.

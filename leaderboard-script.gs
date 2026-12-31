@@ -66,6 +66,10 @@ function doGet() {
     rounds[k] = rounds[k].sort(function (a, b) { return (a.strokes - a.par) - (b.strokes - b.par); }).slice(0, 10);
   });
   var drives = rows.filter(function (r) { return r.drive; }).sort(function (a, b) { return b.drive - a.drive; }).slice(0, 10);
+  var courseDrives = {};
+  rows.forEach(function (r) {
+    if (r.drive && r.drive > (courseDrives[r.course] || 0)) courseDrives[r.course] = r.drive;
+  });
   var practice = {};
   Object.keys(PRACTICE).forEach(function (k) {
     practice[k] = {};
@@ -74,5 +78,5 @@ function doGet() {
         .sort(function (a, b) { return k === 'pin' ? a.value - b.value : b.value - a.value; }).slice(0, 10);
     });
   });
-  return reply_({ rounds: rounds, drives: drives, practice: practice });
+  return reply_({ rounds: rounds, drives: drives, courseDrives: courseDrives, practice: practice });
 }

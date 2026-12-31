@@ -28,6 +28,17 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 #map{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:104px;height:170px;border-radius:14px;background:#0b1f16cc;z-index:2}
 #msg{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);bottom:calc(env(safe-area-inset-bottom) + 134px);text-align:center;font-size:12.5px;line-height:1.25;padding:5px 12px;border-radius:12px}
 #msg b{display:block;font-size:16px}
+#record{position:fixed;left:0;right:0;top:24%;z-index:60;pointer-events:none;text-align:center;padding:0 12px;animation:record-pop .6s cubic-bezier(.2,1.6,.4,1) both}
+#record[hidden]{display:none}
+#record div{display:inline-block;position:relative;padding:14px 26px;border-radius:18px;background:rgba(16,32,22,.92);border:2px solid #ffd75a;box-shadow:0 0 30px rgba(255,200,60,.65);color:#fff}
+#record b{display:block;font-size:34px;font-weight:900;line-height:1.15;background:linear-gradient(100deg,#c98a12 20%,#ffd75a 38%,#fffbe0 50%,#ffd75a 62%,#c98a12 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:record-shine 1.3s linear infinite}
+#record span{display:block;font-size:16px;font-weight:700}
+#record small{display:block;font-size:12px;opacity:.8}
+#record i{position:absolute;font-style:normal;color:#ffe48a;font-size:24px;animation:record-twinkle .9s ease-in-out infinite alternate}
+@keyframes record-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes record-shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes record-twinkle{from{transform:scale(.4) rotate(0);opacity:.3}to{transform:scale(1.2) rotate(40deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){#record,#record b,#record i{animation:none}}
 #bar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:2;display:grid;gap:8px}
 #golfer{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 300px);width:122px;height:122px;border-radius:14px;background:#0b1f16b8;z-index:2;pointer-events:none}
 #golfer.swipe{width:170px;height:170px;pointer-events:auto;touch-action:none}
@@ -57,6 +68,7 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
   <div class="row"><button id="bL">◀ Aim</button><button id="bClub">Club</button><button id="bR">Aim ▶</button></div>
   <div class="row"><button id="bMenu" style="flex:.6">Menu</button><button id="bSwing" class="go" style="flex:2">Set up swing</button></div>
 </div>
+<div id="record" role="status" hidden><div><i style="left:-10px;top:-14px">✦</i><i style="right:-8px;top:-10px;animation-delay:.3s">✦</i><i style="left:12px;bottom:-16px;animation-delay:.5s">✦</i><i style="right:20px;bottom:-14px;animation-delay:.15s">✦</i><b></b><span></span><small></small></div></div>
 <div id="home" class="screen">
   <h1>Fairswing ⛳</h1>
   <h2>Play</h2><div class="list" id="courses"></div>
@@ -704,7 +716,7 @@ function pickCasual(course){
  addRow(box,'Back','',()=>pickHole(course),'alt')
 }
 function show(on){$('home').hidden=on;$('sheet').hidden=true;for(const id of['info','map','bar','bGolfer','bPower'])$(id).hidden=!on;$('power').hidden=!(on&&powerOn());if(isPro())$('bPower').hidden=true;if(on)lockPortrait();setTimeout(resize,0);if(!on){msg();stopSwing();S.mode=null;S.pro=false;refreshHome()}}
-function startCourse(c,i,pro){S.mode='course';S.pro=!!pro;S.drive=0;S.course=c;S.idx=i;S.card=[];show(true);loadHole(c.hole(i))}
+function startCourse(c,i,pro){S.mode='course';S.pro=!!pro;S.drive=0;S.course=c;S.idx=i;S.card=[];S.records=S.pro?loadRecords(c.name):null;show(true);loadHole(c.hole(i))}
 const PRACTICE={range:'Driving range',pin:'Closest to the pin',putt:'Putting green'}, METHODS={motion:'Motion swing',other:'Swipe/Slider'};
 const shown={range:v=>v+' yd',pin:v=>v+' ft',putt:v=>v+' in a row'};
 const themeName=t=>t?THEMES[t].sky.name:'Classic';
@@ -816,7 +828,7 @@ function finish(){
  S.ball=res.end;
  if(res.wet){S.ball=from;S.strokes++;title=S.hole.theme==='reef'?'Lost in the trench':'Water';sub='One-stroke penalty. Replay from the same spot.'}
  if(shot.club===0&&!res.wet&&res.total*YD>stats.drive)stats.drive=Math.round(res.total*YD);
- if(isPro()&&shot.club===0&&shot.lie==='tee'&&!res.wet)S.drive=Math.max(S.drive,Math.round(res.total*YD));
+ if(isPro()&&shot.club===0&&shot.lie==='tee'&&!res.wet){const yd=Math.round(res.total*YD);S.drive=Math.max(S.drive,yd);checkRecord('drive',yd)}
  const left=toCup();
  if(S.mode==='range'){S.shots++;S.ball=from;if(shot.club===0&&!res.wet)record('range',Math.round(res.total*YD),shot.method)}
  else if(S.mode==='pin'){S.shots++;S.ball=from;const ft=res.wet?null:res.holed?0:left*3.281;
@@ -840,6 +852,7 @@ function scorecard(done){
  const s=sheet('<h1>Scorecard</h1><p></p><div class="list"></div>');
  s.querySelector('p').textContent=S.card.length?`${tot} strokes, ${diff===0?'even par':(diff>0?'+':'')+diff}`:'No holes finished yet.';
  const box=s.querySelector('.list');for(const h of S.card)addRow(box,'Hole '+h.num,`${h.n} (par ${h.par})`,null);
+ if(isPro()&&done&&S.card.length===S.course.n)checkRecord('score',tot);
  if(isPro())postForm(s,box,S.card.length===S.course.n?{strokes:tot,par,holes:S.course.n}:null);
  if(!done)addRow(box,'Keep playing','',()=>{s.hidden=true});addRow(box,'Main menu',isPro()&&!done?'Ends this Pro round':'',()=>show(false),'go')
 }
@@ -879,6 +892,29 @@ function localBoard(){
  for(const e of all)if(e.strokes)(rounds[e.course]=rounds[e.course]||[]).push(e);
  for(const k in rounds)rounds[k]=rounds[k].sort((a,b)=>(a.strokes-a.par)-(b.strokes-b.par)).slice(0,10);
  return{rounds,drives:all.filter(e=>e.drive).sort((a,b)=>b.drive-a.drive).slice(0,10),practice:localPractice()}
+}
+// Course records to beat in a Pro round: longest drive and fewest strokes.
+async function loadRecords(course){
+ let data=null;
+ if(BOARD_URL){try{await sendScores();const j=await(await fetch(BOARD_URL)).json();if(j.rounds)data=j}catch(e){}}
+ const mine=stats.board.filter(e=>e.course===course),all=[...mine];let drive=0;
+ if(data){all.push(...(data.rounds[course]||[]),...data.drives.filter(e=>e.course===course));drive=(data.courseDrives||{})[course]||0}
+ const scores=all.map(e=>e.strokes).filter(n=>n>0);
+ return{shared:!!data,drive:Math.max(drive,...all.map(e=>e.drive||0)),score:scores.length?Math.min(...scores):null}
+}
+function checkRecord(kind,v){
+ const wait=S.records;if(!wait)return;
+ wait.then(r=>{if(S.records!==wait)return;
+  if(kind==='drive'?v<=r.drive:r.score!==null&&v>=r.score)return;
+  r[kind]=v;
+  celebrate(kind==='drive'?'Record drive!':'Course record!',`${kind==='drive'?v+' yd':v+' strokes'} · ${r.shared?S.course.name:'best on this phone'}`,'Post your score to keep it')})
+}
+let cheerTimer=0;
+function celebrate(title,line,hint){
+ const box=$('record');box.hidden=true;void box.offsetWidth;
+ box.querySelector('b').textContent=title;box.querySelector('span').textContent=line;box.querySelector('small').textContent=hint;box.style.top=$('sheet').hidden?'24%':'56%';box.hidden=false;
+ [660,880,1320].forEach((f,i)=>setTimeout(()=>beep(f),i*130));
+ clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>box.hidden=true,4200)
 }
 async function leaderboard(back,only,mode){
  const s=sheet(`<h1>${mode?'Practice leaderboard':'Leaderboard'}</h1><p class="muted">Loading…</p><div></div><div class="list"></div>`),note=s.querySelector('p'),body=s.children[2];

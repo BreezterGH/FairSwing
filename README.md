@@ -35,3 +35,6 @@ Delete a row in the Scores tab to remove an entry. Until BOARD_URL is set, score
 It does not work in the Claude artifact copy, only the self-hosted one.
 Beating a course's longest Pro Mode drive or lowest stroke total shows a record pop-up.
 Putt Putt Courses: seven 3-hole mini golf courses, one per look, with Casual and Pro Mode and their own leaderboard.
+
+The home screen has five tabs: Golf, Putt Putt, Real Courses, Practice and Settings.
+Playing screen: Standard (controls in a bottom panel) or Simplified (large round swing button). Change it in the Settings tab or from the in-game Menu.

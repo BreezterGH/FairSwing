@@ -38,3 +38,4 @@ Putt Putt Courses: seven 3-hole mini golf courses, one per look, with Casual and
 
 The home screen has five tabs: Golf, Putt Putt, Real Courses, Practice and Settings.
 Playing screen: Standard (controls in a bottom panel) or Simplified (large round swing button). Change it in the Settings tab or from the in-game Menu.
+Updates: back on the home screen, the self-hosted game reloads itself if a newer version has been uploaded.

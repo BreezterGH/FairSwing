@@ -22,7 +22,7 @@ h1{font-size:40px;letter-spacing:-.04em;margin:0 0 4px;color:var(--turf)}h2{font
 #home{padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
 #home h1{text-align:center;margin:0 0 14px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.head h2{margin:0;font-size:18px;text-transform:none;letter-spacing:0;opacity:1;color:var(--turf)}.head button{border-radius:22px;font-size:14px;min-height:44px}
-.list button.card{justify-content:flex-start;align-items:center;gap:14px;padding:10px}.card img{width:96px;height:96px;flex:none;border-radius:12px;object-fit:cover;background:#3f7a3a}.card span{flex:1}.card span small{display:block;text-align:left}
+.list button.card{justify-content:flex-start;align-items:center;gap:12px;padding:8px;font-size:15px}.card img{width:80px;height:80px;flex:none;border-radius:10px;object-fit:cover;background:#3f7a3a}.card span{flex:1}.card span small{display:block;text-align:left}
 #tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#fff;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -1px 0 var(--line)}
 #tabs button{background:transparent;font-size:12.5px;line-height:1.15;padding:6px 1px}#tabs button.on{background:var(--turf);color:#fff}
 .list{display:grid;gap:8px}.list button{text-align:left;box-shadow:0 1px 0 var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -57,7 +57,6 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 #pTrack b{position:absolute;left:-7px;width:28px;height:10px;margin-bottom:-5px;border-radius:5px;background:#fff}
 #pText{position:absolute;left:0;right:0;bottom:7px}
 #info{max-width:165px}
-#meter{height:6px;border-radius:3px;background:#0006;overflow:hidden}#meter i{display:block;height:100%;width:0;background:var(--flag)}
 /* ---------- playing screen: Standard (bottom dock) or Simplified (one thumb) ---------- */
 .playing #bar,.playing #bar .row{display:contents}
 .playing #bar button,.playing #bGolfer,.playing #bPower{position:fixed;margin:0;transform:none;z-index:3}
@@ -67,27 +66,28 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 .playing #msg{z-index:4}
 /* Standard */
 .playing.ly-d #dock{display:block;position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);height:146px;border-radius:26px;background:#0b1f16e0;z-index:2}
-.playing.ly-d #meter{position:fixed;left:40px;right:40px;bottom:calc(env(safe-area-inset-bottom) + 141px);z-index:3}
-.playing.ly-d #info{right:10px;max-width:none;display:grid;grid-template-columns:auto auto auto 1fr;column-gap:12px;align-items:center;white-space:nowrap;padding:8px 14px;font-size:12.5px;border-radius:16px}
-.playing.ly-d #info div:nth-of-type(1){grid-column:2/span 3}
-.playing.ly-d #info b{grid-row:1/span 2;font-size:24px}
-.playing.ly-d #map{top:calc(env(safe-area-inset-top) + 72px);width:90px;height:147px}
-.playing.ly-d #bMenu{left:10px;top:calc(env(safe-area-inset-top) + 72px);min-height:44px;background:#0b1f16e0;color:#fff;border-radius:22px;padding:0 18px}
-.playing.ly-d #power{top:calc(env(safe-area-inset-top) + 227px)}
-.playing.ly-d #bGolfer,.playing.ly-d #bPower{top:auto;bottom:calc(env(safe-area-inset-bottom) + 86px);border-radius:24px;background:#ffffff24}
-.playing.ly-d #bGolfer{left:22px}.playing.ly-d #bPower{left:auto;right:22px}
+.playing.ly-d #info{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 208px);display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:8px;align-items:center;text-align:center;top:calc(env(safe-area-inset-top) + 8px);padding:6px 10px;font-size:12px;border-radius:16px}
+.playing.ly-d #info div:nth-of-type(1),.playing.ly-d #info div:nth-of-type(4){grid-column:1/-1}
+.playing.ly-d #info b{grid-column:1/-1;font-size:24px}
+.playing.ly-d #map{top:calc(env(safe-area-inset-top) + 8px);width:90px;height:147px}
+.playing.ly-d #bMenu{left:10px;top:calc(env(safe-area-inset-top) + 8px);min-height:44px;background:#0b1f16e0;color:#fff;border-radius:22px;padding:0 18px}
+.playing.ly-d #power{left:10px;right:auto;top:auto;bottom:calc(env(safe-area-inset-bottom) + 344px)}
+.playing.ly-d #bGolfer,.playing.ly-d #bPower{top:auto;bottom:calc(env(safe-area-inset-bottom) + 91px);border-radius:24px;background:#ffffff24}
+.playing.ly-d #bGolfer{left:25px}.playing.ly-d #bPower{left:auto;right:25px}
 .playing.ly-d #bGolfer.on,.playing.ly-d #bPower.on{background:#ff5a36}
-.playing.ly-d #bClub{left:calc(50% - 75px);width:150px;bottom:calc(env(safe-area-inset-bottom) + 86px);min-height:48px;border-radius:24px;background:#ffffff24;color:#fff}
-.playing.ly-d #bL,.playing.ly-d #bR{bottom:calc(env(safe-area-inset-bottom) + 18px);width:64px;height:60px;border-radius:18px;font-size:0}
-.playing.ly-d #bL{left:20px}.playing.ly-d #bR{right:20px}
-.playing.ly-d #bSwing{left:94px;right:94px;width:calc(100% - 188px);bottom:calc(env(safe-area-inset-bottom) + 18px);height:60px;border-radius:18px;font-size:18px}
+.playing.ly-d #bClub{left:calc(50% - 75px);width:150px;bottom:calc(env(safe-area-inset-bottom) + 91px);min-height:48px;border-radius:24px;background:#ffffff24;color:#fff}
+.playing.ly-d #bL,.playing.ly-d #bR{bottom:calc(env(safe-area-inset-bottom) + 23px);width:64px;height:60px;border-radius:18px;font-size:0}
+.playing.ly-d #bL{left:25px}.playing.ly-d #bR{right:25px}
+.playing.ly-d #bSwing{left:99px;right:99px;width:calc(100% - 198px);bottom:calc(env(safe-area-inset-bottom) + 23px);height:60px;border-radius:18px;font-size:18px}
 .playing.ly-d #bL::after{content:'◀';font-size:20px}.playing.ly-d #bR::after{content:'▶';font-size:20px}
-.playing.ly-d #msg{left:10px;transform:none;bottom:auto;top:calc(env(safe-area-inset-top) + 124px);max-width:calc(100% - 124px);text-align:left}
+.playing.ly-d #msg{left:0;right:0;margin:0 auto;transform:none;bottom:auto;top:calc(env(safe-area-inset-top) + 116px);max-width:calc(100% - 208px);text-align:center}
 .playing.ly-d #golfer{bottom:calc(env(safe-area-inset-bottom) + 166px)}
 /* Simplified */
+
 .playing.ly-e #info .x{display:none}
-.playing.ly-e #map{top:calc(env(safe-area-inset-top) + 60px);width:82px;height:134px}
-.playing.ly-e #bMenu{right:10px;top:calc(env(safe-area-inset-top) + 8px);min-height:44px;background:#0b1f16e0;color:#fff;border-radius:22px;padding:0 18px}
+.playing.ly-e #info{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 208px);text-align:center}
+.playing.ly-e #map{top:calc(env(safe-area-inset-top) + 8px);width:82px;height:134px}
+.playing.ly-e #bMenu{left:10px;top:calc(env(safe-area-inset-top) + 8px);min-height:44px;background:#0b1f16e0;color:#fff;border-radius:22px;padding:0 18px}
 .playing.ly-e #bGolfer,.playing.ly-e #bPower,.playing.ly-e #bClub{left:auto;right:14px;top:auto;width:52px;height:52px;min-height:52px;border-radius:26px;background:#0b1f16e0;color:#fff;padding:0}
 .playing.ly-e #bGolfer.on,.playing.ly-e #bPower.on{background:#ff5a36}
 .playing.ly-e #bClub{bottom:calc(env(safe-area-inset-bottom) + 172px);font-size:12px;line-height:1.1}
@@ -97,16 +97,16 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 .playing.ly-e #bL,.playing.ly-e #bR{bottom:calc(env(safe-area-inset-bottom) + 18px);width:60px;height:60px;border-radius:30px;background:#0b1f16e0;color:#fff;font-size:0;padding:0}
 .playing.ly-e #bL{left:14px}.playing.ly-e #bR{left:82px}
 .playing.ly-e #bL::after{content:'◀';font-size:20px}.playing.ly-e #bR::after{content:'▶';font-size:20px}
-.playing.ly-e #meter{position:fixed;left:16px;width:126px;bottom:calc(env(safe-area-inset-bottom) + 86px)}
-.playing.ly-e #msg{left:10px;transform:none;bottom:auto;top:calc(env(safe-area-inset-top) + 92px);max-width:calc(100% - 116px);text-align:left}
-.playing.ly-e #power{left:10px;right:auto;top:calc(env(safe-area-inset-top) + 172px)}
+.playing.ly-e #msg{left:10px;transform:none;bottom:auto;top:calc(env(safe-area-inset-top) + 116px);max-width:calc(100% - 208px);text-align:center}
+.playing.ly-e #msg{right:0;left:0;margin:0 auto}
+.playing.ly-e #power{left:10px;right:auto;top:auto;bottom:calc(env(safe-area-inset-bottom) + 276px)}
 .playing.ly-e #golfer{bottom:calc(env(safe-area-inset-bottom) + 98px)}
 </style>
 </head>
 <body>
 <div id="view"><canvas id="gl"></canvas></div>
 <div id="info" class="pill" hidden></div>
-<button id="bGolfer" class="tool" aria-label="On-screen golfer" hidden><svg viewBox="0 0 32 32"><path d="M5 20C5 11 10 7 16 7s10 4 10 12v2c-6-3-14-3-21-1z"/><path d="M24 17c4 0 7 2 7 4 0 1-1 2-3 1-2-1-4-2-6-2z"/><circle cx="16" cy="6" r="2"/><path d="M5 22c6-2 13-2 19 0v2c-6-2-13-2-19 0z"/></svg></button>
+<button id="bGolfer" class="tool" aria-label="On-screen golfer" hidden><svg viewBox="0 0 32 32"><circle cx="14.5" cy="7" r="1.8"/><path fill-rule="evenodd" d="M2.5 22C2.500 13.500 7.500 8 14.500 8S26 12.500 26.500 19.800C18.500 18.200 9.500 19 2.500 22zM15.500 10.500V17h1.600v-2.400L22 12.700l-4.900-2.200z"/><path d="M17 20.500c6-1.300 12-.200 13.800 2.600.8 1.300-.4 2.500-2 2-3.800-1.300-7.600-3-11.800-4.600z"/></svg></button>
 <button id="bPower" class="tool" aria-label="Power slider" hidden><svg viewBox="0 0 32 32"><path d="M18 2 6 18h8l-2 12 14-18h-9z"/></svg></button>
 <div id="power" role="slider" aria-label="Shot power" aria-valuemin="1" aria-valuemax="110" hidden><div id="pTrack"><i></i><b></b></div><div id="pText"></div></div>
 <canvas id="map" width="208" height="340" hidden></canvas>
@@ -114,7 +114,6 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 <canvas id="golfer" width="340" height="340" hidden></canvas>
 <div id="bar" hidden>
   <div id="dock"></div>
-  <div id="meter"><i></i></div>
   <div class="row"><button id="bL">◀ Aim</button><button id="bClub">Club</button><button id="bR">Aim ▶</button></div>
   <div class="row"><button id="bMenu" style="flex:.6">Menu</button><button id="bSwing" class="go" style="flex:2">Set up swing</button></div>
 </div>
@@ -162,6 +161,23 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 <script>
 'use strict';
 const $=id=>document.getElementById(id), YD=1.09361, D2R=Math.PI/180;
+/* ---------- updates: reload from the home screen, only when the site has a newer copy ---------- */
+// What this copy of the page is made of, noted before anything on it changes.
+const pageSig=(doc,script)=>[script,...[...doc.querySelectorAll('style')].map(e=>e.textContent),...['home','bar'].map(id=>doc.getElementById(id)?.outerHTML)].join('\n');
+const mySig=pageSig(document,document.currentScript.textContent);
+let checking=false;
+const idleAtHome=()=>!S.mode&&$('sheet').hidden&&document.activeElement!==$('q')&&!$('found').children.length;
+async function checkForUpdate(){
+ if(checking||window.claude||!location.protocol.startsWith('http')||!idleAtHome())return;checking=true;
+ try{const res=await fetch(location.pathname+location.search,{cache:'reload'});if(res.ok){
+   const doc=new DOMParser().parseFromString(await res.text(),'text/html'),code=[...doc.scripts].find(e=>!e.src)?.textContent,sig=code&&doc.getElementById('home')&&pageSig(doc,code);
+   // never reload twice for the same copy, so a stubborn cache can't cause a loop
+   const tag=sig&&sig.length+':'+[...sig].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,0);
+   if(sig&&sig!==mySig&&idleAtHome()&&sessionStorage.getItem('fs.update')!==tag){sessionStorage.setItem('fs.update',tag);location.reload()}}}
+ catch(e){}
+ checking=false
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdate()});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const store={get(k,d){try{const v=localStorage.getItem('fs.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fs.'+k,JSON.stringify(v))}catch(e){}}};
 const saved=store.get('cfg',{});if(!saved.painted)delete saved.sat;
@@ -864,7 +880,7 @@ const LAYOUTS=['Standard','Simplified'];
 function applyLayout(){const c=document.body.classList;c.toggle('ly-d',!cfg.layout);c.toggle('ly-e',!!cfg.layout)}
 // swapping layouts from the in-game menu moves the view too
 function layoutRow(box){addRow(box,'Playing screen',LAYOUTS[cfg.layout],function(){cfg.layout=cfg.layout?0:1;save();applyLayout();resize();this.lastElementChild.textContent=LAYOUTS[cfg.layout]})}
-function show(on){document.body.classList.toggle('playing',on);applyLayout();$('home').hidden=on;$('sheet').hidden=true;for(const id of['info','map','bar','bGolfer','bPower'])$(id).hidden=!on;$('power').hidden=!(on&&powerOn());if(isPro())$('bPower').hidden=true;if(on)lockPortrait();setTimeout(resize,0);if(!on){msg();stopSwing();S.mode=null;S.pro=false;refreshHome()}}
+function show(on){document.body.classList.toggle('playing',on);applyLayout();$('home').hidden=on;$('sheet').hidden=true;for(const id of['info','map','bar','bGolfer','bPower'])$(id).hidden=!on;$('power').hidden=!(on&&powerOn());if(isPro())$('bPower').hidden=true;if(on)lockPortrait();setTimeout(resize,0);if(!on){msg();stopSwing();S.mode=null;S.pro=false;refreshHome();checkForUpdate()}}
 function startCourse(c,i,pro){S.mode='course';S.pro=!!pro;S.drive=0;S.course=c;S.idx=i;S.card=[];S.records=S.pro?loadRecords(c.name):null;show(true);loadHole(c.hole(i))}
 const PRACTICE={range:'Driving range',pin:'Closest to the pin',putt:'Putting green'}, METHODS={motion:'Motion swing',other:'Swipe/Slider'};
 const shown={range:v=>v+' yd',pin:v=>v+' ft',putt:v=>v+' in a row'};
@@ -1111,7 +1127,6 @@ function feed(t,R,speed){
  if(Sw.phase==='address'){
   const down=shaft[2]<-.6;
   if(down&&speed<30)Sw.still+=dt;else Sw.still=0;
-  $('meter').firstChild.style.width=clamp(Sw.still/9,0,100)+'%';
   if(!down)msg('Point the top of the phone down','Grip it like a club, any way round that feels natural.');
   else msg('Hold still…','Line up as if the ball is at your feet.');
   if(Sw.still>=900){const s0=shaft,n=col(R,2),z=unit([n[0],n[1],0]),up=[0,0,1];
@@ -1120,7 +1135,6 @@ function feed(t,R,speed){
   return}
  if(Sw.phase!=='armed')return;
  const a=angle(shaft,Sw.s0),min=Sw.putt?4:40;
- $('meter').firstChild.style.width=clamp(speed/(Sw.putt?250:swingRef())*100,0,100)+'%';
 // which way the clubhead end has moved sideways from address
  const moved=[shaft[0]-Sw.s0[0],shaft[1]-Sw.s0[1],0];
  golfer(Sw.target&&dot3(moved,Sw.target)>0?a:-a,'');
@@ -1168,7 +1182,7 @@ async function startSwing(putt,done){
  $('bSwing').textContent='Cancel swing';
  setTimeout(()=>{if(Sw.on&&!Sw.got)noMotion('No motion sensor data arrived.')},1800)
 }
-function stopSwing(){hideGolfer();Sw.on=false;Sw.phase='';removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientation',onOri);wake&&wake.release().catch(()=>{});wake=null;$('meter').firstChild.style.width='0';$('bSwing').textContent='Set up swing';S.drag=canSwipe()}
+function stopSwing(){hideGolfer();Sw.on=false;Sw.phase='';removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientation',onOri);wake&&wake.release().catch(()=>{});wake=null;$('bSwing').textContent='Set up swing';S.drag=canSwipe()}
 function noMotion(why){stopSwing();if(isPro()){S.state='ready';if(cfg.golferOn)golfer(0,'');return msg('Pro Mode needs motion',why+' Allow motion and tap Set up swing again, or play this course in Casual.')}if(S.mode){S.state='ready';cfg.golferOn=1;golferButton();S.drag=true}if(S.mode)swipeHint();msg('No phone swing here',why+` Swing with your finger instead: on the golfer’s line, go ${cfg.hand==='R'?'left to take it back, then swipe right':'right to take it back, then swipe left'}.`)}
 
 /* ---------- input ---------- */
@@ -1297,7 +1311,7 @@ function frame(now){
  if(blades)blades.rotation.z=now/1000/MILL.period*2*Math.PI;
  sky.position.copy(cam.position);renderer.render(scene,cam)
 }
-requestAnimationFrame(frame);refreshHome();
+requestAnimationFrame(frame);refreshHome();checkForUpdate();
 </script>
 </body>
 </html>

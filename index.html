@@ -101,6 +101,13 @@ p{margin:8px 0}.muted{opacity:.65;font-size:14px}
 .playing.ly-e #msg{right:0;left:0;margin:0 auto}
 .playing.ly-e #power{left:10px;right:auto;top:auto;bottom:calc(env(safe-area-inset-bottom) + 276px)}
 .playing.ly-e #golfer{bottom:calc(env(safe-area-inset-bottom) + 98px)}
+.fold{margin:0 0 8px}.fold>button{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.fold>button span{font-weight:500;opacity:.65;text-align:right}
+.fold>button[aria-expanded=true]{background:#1f5c3d;color:#fff}.fold>button[aria-expanded=true] span{opacity:1}
+.ranks{background:#fff;color:#10231a;border-radius:16px;overflow:hidden;margin-top:6px}.ranks[hidden]{display:none}.ranks p{margin:0;padding:14px}
+.ranks>div{display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:56px;text-align:left}.ranks>div+div{border-top:1px solid #e8e6da}
+.ranks i{width:32px;height:32px;flex:none;border-radius:50%;background:#eceadf;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px}
+.ranks>div:nth-child(1) i{background:#f2c14e}.ranks>div:nth-child(2) i{background:#c9cfd6}.ranks>div:nth-child(3) i{background:#d89a6a}
+.ranks span{flex:1;min-width:0;overflow-wrap:anywhere}.ranks span b{display:block}.ranks span small{font-size:12px;opacity:.65}.ranks .more{width:100%;min-height:44px;background:none;box-shadow:none;color:#1f5c3d;font-weight:700}
 </style>
 </head>
 <body>
@@ -1098,15 +1105,23 @@ async function leaderboard(back,only,mode){
  note.textContent=data?'Scores from everyone.':BOARD_URL?'Could not reach the shared leaderboard. Showing this phone’s scores.':'Scores saved on this phone. The shared leaderboard is not connected yet.';
  data=data||localBoard();
  if(board&&!data.practice){note.textContent+=' Practice boards show this phone only until the Google script is updated.';data.practice=localPractice()}
- const section=(title,list,fmt)=>{const h=document.createElement('h2'),box=document.createElement('div');h.textContent=title;box.className='list';body.append(h,box);
-  if(!list.length){const p=document.createElement('p');p.className='muted';p.textContent='No scores yet.';box.append(p)}
-  list.forEach((e,i)=>addRow(box,`${i+1}. ${e.name}`,fmt(e),null))};
- const practice=k=>{for(const m in METHODS)section(`${PRACTICE[k]} · ${METHODS[m]}`,data.practice[k][m],e=>`${shown[k](e.value)} · ${e.course}`)};
+ let first=true;
+ const section=(title,list,sub,val)=>{const wrap=document.createElement('div'),head=document.createElement('button'),box=document.createElement('div');
+  wrap.className='fold';head.innerHTML='<b></b><span></span>';box.className='ranks';head.firstChild.textContent=title;wrap.append(head,box);body.append(wrap);
+  const open=on=>{head.setAttribute('aria-expanded',on);box.hidden=!on;head.lastChild.textContent=on?'⌄':(list.length?list[0].name:'No scores')+' ›'};
+  const fill=n=>{box.textContent='';
+   if(!list.length){const p=document.createElement('p');p.className='muted';p.textContent='No scores yet.';box.append(p)}
+   list.slice(0,n).forEach((e,i)=>{const row=document.createElement('div');row.innerHTML='<i></i><span><b></b><small></small></span><strong></strong>';
+    const[rank,who,score]=row.children;rank.textContent=i+1;who.firstChild.textContent=e.name;who.lastChild.textContent=sub(e);score.textContent=val(e);box.append(row)});
+   if(list.length>n){const m=document.createElement('button');m.className='more';m.textContent=`Show all ${list.length}`;m.onclick=()=>fill(list.length);box.append(m)}};
+  head.onclick=()=>open(box.hidden);fill(5);open(first);first=false};
+ const practice=k=>{for(const m in METHODS)section(`${PRACTICE[k]} · ${METHODS[m]}`,data.practice[k][m],e=>e.course,e=>shown[k](e.value))};
  if(board==='all'){for(const k in PRACTICE)practice(k);return}
  if(board)return practice(board);
- if(!putt)section('Pro Mode longest drive',data.drives,e=>`${e.drive} yd · ${e.course}`);
  const mini=PUTT.map(c=>c.name),names=only?[only]:putt?mini:[...new Set([...COURSES.map(c=>c.name),...Object.keys(data.rounds)])].filter(n=>!mini.includes(n));
- for(const n of names)section(n,data.rounds[n]||[],e=>{const d=e.strokes-e.par;return`${e.strokes} strokes (${d===0?'even':(d>0?'+':'')+d})`});
+ const longest=()=>section('Pro Mode longest drive',data.drives,e=>e.course,e=>`${e.drive} yd`);
+ names.forEach((n,i)=>{if(!i&&!putt&&!only)longest();section(n,(data.rounds[n]||[]).slice(0,5),e=>{const d=e.strokes-e.par;return d===0?'Even':Math.abs(d)+(d>0?' over':' under')},e=>e.strokes);
+  if(!i&&!putt&&only)longest()});
 }
 sendScores();
 
